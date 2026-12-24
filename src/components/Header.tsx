@@ -175,8 +175,10 @@ export function Header() {
         )}
       </header>
 
-      {/* Mobile Sticky Bottom Cart Pill when cart has items (excluding home hero top) */}
-      {cartSummary.totalItemsCount > 0 && (
+      {/* Mobile Sticky Bottom Cart Pill on Shop & Product Pages when basket has items */}
+      {cartSummary.totalItemsCount > 0 &&
+        (location.pathname.startsWith('/shop') ||
+          location.pathname.startsWith('/product')) && (
         <div className="md:hidden fixed bottom-4 inset-x-4 z-30 pointer-events-none">
           <button
             type="button"

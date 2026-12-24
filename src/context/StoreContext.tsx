@@ -51,16 +51,41 @@ interface StoreContextValue {
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
+function migrateAssetUrl(url: string): string {
+  if (typeof url !== 'string') return url;
+  if (url.startsWith('/assets/') && /\.(jpe?g|png)$/i.test(url)) {
+    return url.replace(/^\/assets\//, '/images/').replace(/\.(jpe?g|png)$/i, '.webp');
+  }
+  return url;
+}
+
 function loadPersistedStore(): StoreState {
   try {
     const raw = localStorage.getItem(STORE_STORAGE_KEY);
     if (!raw) return DEFAULT_STORE_STATE;
     const parsed = JSON.parse(raw) as Partial<StoreState>;
+    const rawContent = { ...DEFAULT_STORE_STATE.content, ...(parsed.content ?? {}) };
+    const migratedContent: FarmContentConfig = {
+      ...rawContent,
+      farmStoryImage: migrateAssetUrl(rawContent.farmStoryImage),
+      bulkSectionImage: migrateAssetUrl(rawContent.bulkSectionImage),
+      processSteps: rawContent.processSteps.map((s) => ({ ...s, image: migrateAssetUrl(s.image) })),
+      teamMembers: rawContent.teamMembers.map((m) => ({ ...m, image: migrateAssetUrl(m.image) })),
+    };
+    const migratedCategories = (parsed.categories ?? DEFAULT_STORE_STATE.categories).map((c) => ({
+      ...c,
+      image: migrateAssetUrl(c.image),
+    }));
+    const migratedProducts = (parsed.products ?? DEFAULT_STORE_STATE.products).map((p) => ({
+      ...p,
+      images: p.images.map(migrateAssetUrl),
+    }));
+
     return {
       settings: { ...DEFAULT_STORE_STATE.settings, ...(parsed.settings ?? {}) },
-      content: { ...DEFAULT_STORE_STATE.content, ...(parsed.content ?? {}) },
-      categories: parsed.categories ?? DEFAULT_STORE_STATE.categories,
-      products: parsed.products ?? DEFAULT_STORE_STATE.products,
+      content: migratedContent,
+      categories: migratedCategories,
+      products: migratedProducts,
       promotions: parsed.promotions ?? DEFAULT_STORE_STATE.promotions,
       orders: parsed.orders ?? DEFAULT_STORE_STATE.orders,
       stockLogs: parsed.stockLogs ?? DEFAULT_STORE_STATE.stockLogs,

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, RotateCcw } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export function HeroSection() {
@@ -29,15 +29,6 @@ export function HeroSection() {
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
-
-  const runNestSequence = () => {
-    timerIdsRef.current.forEach((id) => window.clearTimeout(id));
-    timerIdsRef.current = [];
-    setStage('nest');
-    const t1 = window.setTimeout(() => setStage('laid'), 2400);
-    const t2 = window.setTimeout(() => setStage('egg'), 6200);
-    timerIdsRef.current = [t1, t2];
-  };
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -118,8 +109,10 @@ export function HeroSection() {
       <div className="absolute inset-0 pointer-events-none select-none">
         {/* Plate 1: Hen calmly nestled in morning cedar straw */}
         <img
-          src="/assets/hero/hero-hen-nest-1.jpg"
+          src="/images/hero/hero-hen-nest-1.webp"
           alt="Heritage brown hen nestled in sunlit golden straw inside a cedar nest box"
+          loading="eager"
+          decoding="sync"
           className={`absolute inset-0 w-full h-full object-cover object-[72%_48%] sm:object-center transition-all duration-[1800ms] ease-out ${
             stage === 'nest' ? 'opacity-100 scale-[1.03]' : 'opacity-0 scale-[1.05]'
           }`}
@@ -127,8 +120,9 @@ export function HeroSection() {
 
         {/* Plate 2: Exact same hen rising gently to reveal the single freshly laid egg */}
         <img
-          src="/assets/hero/hero-hen-nest-2.jpg"
+          src="/images/hero/hero-hen-nest-2.webp"
           alt="The same heritage hen stepping beside a single freshly laid speckled brown egg in golden straw"
+          loading="eager"
           className={`absolute inset-0 w-full h-full object-cover object-[70%_50%] sm:object-center transition-all duration-[1900ms] ease-out ${
             stage === 'laid' ? 'opacity-100 scale-[1.03]' : 'opacity-0 scale-[1.06]'
           }`}
@@ -136,8 +130,9 @@ export function HeroSection() {
 
         {/* Plate 3: Macro push-in onto that exact egg resting in the straw hollow */}
         <img
-          src="/assets/hero/hero-egg-closeup.jpg"
+          src="/images/hero/hero-egg-closeup.webp"
           alt="Close-up of the single warm speckled brown farm egg resting in sunlit straw"
+          loading="eager"
           className={`absolute inset-0 w-full h-full object-cover object-[66%_52%] sm:object-center transition-all duration-[2100ms] ease-out ${
             stage === 'egg' ? 'opacity-100 scale-[1.02]' : 'opacity-0 scale-[1.08]'
           }`}
@@ -197,46 +192,11 @@ export function HeroSection() {
             </Link>
           </div>
 
-          {/* Interactive Nest Moment Stage Indicator & Scroll Prompt */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#F5F2E9]/15 max-w-[490px]">
-            <div className="flex items-center gap-3">
-              <span className="text-[11px] uppercase tracking-[0.16em] text-[#A4AD91]">
-                Nest Moment
-              </span>
-              <div className="flex items-center gap-1.5" role="group" aria-label="Hero nest stages">
-                {(['nest', 'laid', 'egg'] as const).map((s, idx) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => {
-                      timerIdsRef.current.forEach((id) => window.clearTimeout(id));
-                      setStage(s);
-                    }}
-                    className={`px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase rounded-sm transition-colors cursor-pointer ${
-                      stage === s
-                        ? 'bg-[#F5F2E9] text-[#22241F] font-semibold'
-                        : 'bg-[#F5F2E9]/10 text-[#F5F2E9]/70 hover:bg-[#F5F2E9]/20'
-                    }`}
-                  >
-                    0{idx + 1}
-                  </button>
-                ))}
-                {!prefersReducedMotion && (
-                  <button
-                    type="button"
-                    onClick={runNestSequence}
-                    title="Replay nest sequence"
-                    className="p-1.5 text-[#F5F2E9]/70 hover:text-[#D69A36] transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-            </div>
-
+          {/* Clean Scroll Cue */}
+          <div className="flex items-center pt-5 border-t border-[#F5F2E9]/15 max-w-[490px]">
             <a
               href="#egg-journey"
-              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#E6D4B0] hover:text-[#D69A36] transition-colors"
+              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-[#E6D4B0] hover:text-[#D69A36] transition-colors"
             >
               <span>Follow this egg</span>
               <ArrowDown className="w-3.5 h-3.5 animate-bounce" />

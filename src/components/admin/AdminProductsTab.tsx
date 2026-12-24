@@ -28,7 +28,7 @@ export function AdminProductsTab() {
       productType: 'egg',
       shortDescription: 'Freshly gathered daily batch.',
       description: 'Editable demo product description.',
-      images: ['/assets/products/eggs-farm.jpg'],
+      images: ['/images/products/eggs-farm.webp'],
       enabled: true,
       featured: false,
       baseUnitLabel: 'egg',
@@ -84,7 +84,7 @@ export function AdminProductsTab() {
     upsertProduct({
       ...editing,
       slug: cleanSlug,
-      images: editing.images.length > 0 ? editing.images : ['/assets/products/eggs-farm.jpg'],
+      images: editing.images.length > 0 ? editing.images : ['/images/products/eggs-farm.webp'],
     });
     setEditing(null);
   };

@@ -405,7 +405,7 @@ export function CartDrawer() {
 
         {/* Footer CTA */}
         {!submittedOrder && cartSummary.items.length > 0 && (
-          <div className="p-4 sm:p-5 border-t border-[#20392D]/12 bg-[#EFEAD9]">
+          <div className="p-4 sm:p-5 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#20392D]/12 bg-[#EFEAD9]">
             <button
               type="submit"
               form="cart-whatsapp-form"

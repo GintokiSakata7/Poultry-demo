@@ -133,7 +133,7 @@ export function BulkOrderPage() {
           </div>
           <div className="lg:col-span-5">
             <img
-              src="/assets/farm/bulk-crates.jpg"
+              src="/images/farm/bulk-crates.webp"
               alt="Wholesale 30-egg trays packed inside kraft boxes"
               className="w-full aspect-[16/10] object-cover rounded-sm border border-[#F5F2E9]/15"
             />

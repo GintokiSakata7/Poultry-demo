@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, MessageCircle, Quote } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { HeroSection } from '../components/HeroSection';
 import { EggJourneySection } from '../components/EggJourneySection';
 import { ProductCard } from '../components/ProductCard';
 
@@ -22,10 +21,7 @@ export function HomePage() {
 
   return (
     <main className="bg-[#F5F2E9] text-[#22241F] editorial-grain">
-      {/* B. Cinematic Hero (Hen in Cedar Nest -> Freshly Laid Egg) */}
-      <HeroSection />
-
-      {/* D. Signature Scroll Story: One Egg, One Journey (Continues directly from the Hero nest) */}
+      {/* B + D. Unified Hero -> Continuous 3D Egg Journey (Zero seam between nest hero and 3D story) */}
       <EggJourneySection />
 
       {/* C. Quick Trust Indicators (Grounded & Configurable — Placed cleanly below the Egg Journey) */}
@@ -54,9 +50,9 @@ export function HomePage() {
       </section>
 
       {/* E. Explore the Collection (Asymmetric Editorial Grid — Distinct Compositions) */}
-      <section className="py-20 lg:py-28 px-5 sm:px-8 lg:px-14 border-b border-[#20392D]/12">
+      <section className="py-14 md:py-20 lg:py-28 px-5 sm:px-8 lg:px-14 border-b border-[#20392D]/12">
         <div className="max-w-[1380px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-8 md:mb-12 lg:mb-14">
             <div className="max-w-xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#20392D] mb-3">
                 Explore the Collection
@@ -80,16 +76,16 @@ export function HomePage() {
                 // Asymmetric editorial rhythm across 6 categories
                 const spanClasses =
                   idx === 0
-                    ? 'md:col-span-7 min-h-[340px] lg:min-h-[420px]'
+                    ? 'md:col-span-7 min-h-[210px] sm:min-h-[260px] md:min-h-[340px] lg:min-h-[420px]'
                     : idx === 1
-                      ? 'md:col-span-5 min-h-[340px] lg:min-h-[420px]'
+                      ? 'md:col-span-5 min-h-[210px] sm:min-h-[260px] md:min-h-[340px] lg:min-h-[420px]'
                       : idx === 2
-                        ? 'md:col-span-4 min-h-[300px]'
+                        ? 'md:col-span-4 min-h-[200px] sm:min-h-[240px] md:min-h-[300px]'
                         : idx === 3
-                          ? 'md:col-span-4 min-h-[300px]'
+                          ? 'md:col-span-4 min-h-[200px] sm:min-h-[240px] md:min-h-[300px]'
                           : idx === 4
-                            ? 'md:col-span-4 min-h-[300px]'
-                            : 'md:col-span-12 min-h-[260px]';
+                            ? 'md:col-span-4 min-h-[200px] sm:min-h-[240px] md:min-h-[300px]'
+                            : 'md:col-span-12 min-h-[200px] sm:min-h-[240px] md:min-h-[260px]';
 
                 return (
                   <Link
@@ -107,7 +103,7 @@ export function HomePage() {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-[#161914]/90 via-[#161914]/35 to-transparent"
                     />
-                    <div className="relative z-10 h-full p-6 sm:p-8 flex flex-col justify-end text-[#F5F2E9]">
+                    <div className="relative z-10 h-full p-5 sm:p-6 md:p-8 flex flex-col justify-end text-[#F5F2E9]">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D69A36] mb-1.5">
                         {cat.eyebrow}
                       </p>
@@ -134,9 +130,9 @@ export function HomePage() {
       </section>
 
       {/* F. Featured Products (Editorial Showcase Grid) */}
-      <section className="py-20 lg:py-28 px-5 sm:px-8 lg:px-14 bg-[#F5F2E9]">
+      <section className="py-14 md:py-20 lg:py-28 px-5 sm:px-8 lg:px-14 bg-[#F5F2E9]">
         <div className="max-w-[1380px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-8 md:mb-12">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#20392D] mb-3">
                 Morning Selection · Editable Demo Pricing
@@ -220,22 +216,27 @@ export function HomePage() {
       </section>
 
       {/* H. Quality & Handling Process (Collection -> Inspection -> Sorting -> Packing -> Dispatch) */}
-      <section className="py-20 lg:py-28 px-5 sm:px-8 lg:px-14 bg-[#F5F2E9]">
+      <section className="py-14 md:py-20 lg:py-28 px-5 sm:px-8 lg:px-14 bg-[#F5F2E9]">
         <div className="max-w-[1380px] mx-auto">
-          <div className="max-w-2xl mb-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#20392D] mb-3">
-              Quality &amp; Handling Chain
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-5xl leading-[1.08] tracking-[-0.02em]">
-              Collection to dispatch, without shortcuts.
-            </h2>
+          <div className="max-w-2xl mb-8 md:mb-12 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#20392D] mb-2 md:mb-3">
+                Quality &amp; Handling Chain
+              </p>
+              <h2 className="font-editorial text-3xl sm:text-5xl leading-[1.08] tracking-[-0.02em]">
+                Collection to dispatch, without shortcuts.
+              </h2>
+            </div>
+            <span className="sm:hidden text-[10px] font-mono-code uppercase tracking-[0.14em] text-[#20392D]/65 shrink-0">
+              Swipe →
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-5 px-5 pb-2 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:gap-5">
             {content.processSteps.map((step) => (
               <article
                 key={step.id}
-                className="bg-[#FAF8F2] border border-[#20392D]/14 rounded-sm overflow-hidden flex flex-col"
+                className="w-[76vw] shrink-0 snap-start sm:w-auto bg-[#FAF8F2] border border-[#20392D]/14 rounded-sm overflow-hidden flex flex-col"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#EAE4D3]">
                   <img
@@ -368,11 +369,11 @@ export function HomePage() {
       </section>
 
       {/* K. Customer Trust (Explicitly Identifiable Sample Demo Feedback) */}
-      <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-14 bg-[#F5F2E9] border-b border-[#20392D]/12">
+      <section className="py-14 md:py-20 lg:py-24 px-5 sm:px-8 lg:px-14 bg-[#F5F2E9] border-b border-[#20392D]/12">
         <div className="max-w-[1380px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 md:mb-12">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#20392D] mb-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#20392D] mb-2 md:mb-3">
                 Kitchen Notes · Sample Demo Content
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl leading-tight">
@@ -384,11 +385,11 @@ export function HomePage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-5 px-5 pb-2 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-6">
             {content.testimonials.map((t) => (
               <blockquote
                 key={t.id}
-                className="bg-[#FAF8F2] border border-[#20392D]/14 p-6 rounded-sm flex flex-col justify-between gap-6"
+                className="w-[82vw] shrink-0 snap-start md:w-auto bg-[#FAF8F2] border border-[#20392D]/14 p-5 md:p-6 rounded-sm flex flex-col justify-between gap-5 md:gap-6"
               >
                 <div>
                   <Quote className="w-5 h-5 text-[#D69A36] mb-3" />
