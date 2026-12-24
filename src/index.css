@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ff-cream: #F5F2E9;
+    --ff-cream-deep: #EAE4D3;
+    --ff-forest: #20392D;
+    --ff-charcoal: #22241F;
+    --ff-amber: #D69A36;
+    --ff-sage: #A4AD91;
+    --ff-serif: 'Fraunces', Georgia, serif;
+    --ff-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ff-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    background-color: var(--ff-cream);
+    color: var(--ff-charcoal);
+    font-family: var(--ff-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ff-cream);
+    color: var(--ff-charcoal);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #D69A36;
+    color: #22241F;
+  }
+}
+
+.font-editorial {
+  font-family: var(--ff-serif);
+  font-optical-sizing: auto;
+}
+
+.font-ui {
+  font-family: var(--ff-sans);
+}
+
+.font-mono-code {
+  font-family: var(--ff-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle paper grain overlay for tactile craft without heavy gradients */
+.editorial-grain {
+  background-image: radial-gradient(rgba(34, 36, 31, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Consistent warm photographic grade for documentary harmony */
+.photo-warm {
+  filter: saturate(0.96) contrast(1.03) sepia(0.05);
+}
+
+/* Thin editorial horizontal scrollbar hide */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
