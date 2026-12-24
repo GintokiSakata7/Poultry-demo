@@ -81,8 +81,19 @@ function loadPersistedStore(): StoreState {
       images: p.images.map(migrateAssetUrl),
     }));
 
+    const mergedSettings: StoreSettings = {
+      ...DEFAULT_STORE_STATE.settings,
+      ...(parsed.settings ?? {}),
+    };
+    if (mergedSettings.whatsappNumber === '910000000000') {
+      mergedSettings.whatsappNumber = DEFAULT_STORE_STATE.settings.whatsappNumber;
+    }
+    if (mergedSettings.phoneDisplay === '+91 00000 00000 (Demo)') {
+      mergedSettings.phoneDisplay = DEFAULT_STORE_STATE.settings.phoneDisplay;
+    }
+
     return {
-      settings: { ...DEFAULT_STORE_STATE.settings, ...(parsed.settings ?? {}) },
+      settings: mergedSettings,
       content: migratedContent,
       categories: migratedCategories,
       products: migratedProducts,
@@ -201,7 +212,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   };
 
   const buildDirectWhatsAppUrl = (text: string) => {
-    const digits = state.settings.whatsappNumber.replace(/[^\d]/g, '');
+    const rawDigits = state.settings.whatsappNumber.replace(/[^\d]/g, '');
+    const digits = rawDigits.length === 10 ? `91${rawDigits}` : rawDigits;
     const encoded = encodeURIComponent(text);
     return digits ? `https://wa.me/${digits}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
   };

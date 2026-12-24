@@ -5,9 +5,9 @@ export const DEFAULT_STORE_STATE: StoreState = {
     brandName: 'FIELD & FLOCK',
     tagline: 'Freshness laid daily, gathered by hand.',
     logoUrl: '',
-    whatsappNumber: '910000000000', // Replace with your verified business WhatsApp number in Store Settings
+    whatsappNumber: '919491554114',
     contactEmail: 'hello@fieldandflock.example',
-    phoneDisplay: '+91 00000 00000 (Demo)',
+    phoneDisplay: '+91 94915 54114',
     address: 'Plot 14, Meadow Ridge Pasture Road (Demo Farm Address)',
     deliveryAreas: ['560001', '560002', '560008', '560034', '560038', '560071', 'Farm Gate Pickup'],
     minimumOrderAmount: 150,

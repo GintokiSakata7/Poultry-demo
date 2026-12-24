@@ -1175,10 +1175,10 @@ export function EggJourneySection() {
         className="absolute inset-0 w-full h-full pointer-events-none"
       />
 
-      {/* Layer 3: Hero Copy & Controls (At scrollY = 0; drifts & fades smoothly on first scroll) */}
+      {/* Layer 3: Hero Copy & Controls (Optical vertical center below header on desktop; bottom-anchored on mobile) */}
       <div
         ref={heroForegroundRef}
-        className="relative z-20 h-full w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14 pt-20 pb-7 sm:pt-28 sm:pb-14 lg:py-24 flex items-end lg:items-center will-change-transform"
+        className="relative z-20 h-full w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14 pt-20 pb-7 sm:pt-24 sm:pb-16 lg:pt-16 lg:pb-20 flex items-end lg:items-center will-change-transform"
       >
         <div className="max-w-[600px] w-full">
           <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-5">
